@@ -1,0 +1,21 @@
+class Solution:
+    def trap(self, height: List[int]) -> int:
+        N = len(height)
+        l, r = 0, N - 1
+        left_max, right_max = height[l], height[r]
+
+        total = 0
+
+        while l < r:
+            
+            if left_max <= right_max:
+                l += 1
+                left_max = max(left_max, height[l])
+                total += left_max - height[l]
+            else:
+                r -= 1
+                right_max = max(right_max, height[r])
+                total += right_max - height[r]
+        return total
+            
+            
